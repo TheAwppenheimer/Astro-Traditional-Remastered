@@ -1,0 +1,52 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-feature android:name="android.hardware.type.watch" android:required="true"/>
+  <uses-feature android:name="android.hardware.sensor.compass" android:required="true"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+  <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION"/>
+  <queries>
+    <package android:name="com.samsung.android.calendar"/>
+    <package android:name="com.samsung.android.watch.compass"/>
+  </queries>
+  <application android:name=".AstroApplication" android:label="Astro Compass" android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+    <activity android:name=".CompassActivity" android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity>
+    <activity android:name=".TapPulseActivity" android:exported="false"
+        android:excludeFromRecents="true" android:theme="@style/AstroPulseOverlay"/>
+    <activity-alias android:name=".CalendarPulse" android:targetActivity=".TapPulseActivity" android:exported="true"/>
+    <activity android:name=".CompassToggleActivity" android:exported="true"
+        android:noHistory="true" android:excludeFromRecents="true"
+        android:taskAffinity="local.astro.compass.dial"
+        android:theme="@style/AstroDialToggle"/>
+    <activity-alias android:name=".CompassPulse" android:targetActivity=".CompassToggleActivity"
+        android:exported="true"/>
+    <activity android:name=".SolarLocationActivity" android:exported="false"/>
+    <receiver android:name=".SolarZoneReceiver" android:exported="false">
+      <intent-filter>
+        <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+        <action android:name="android.intent.action.TIME_SET"/>
+      </intent-filter>
+    </receiver>
+    <service android:name=".SolarProvider" android:label="Astro solar schedule" android:exported="true"
+        android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+      <intent-filter><action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST"/></intent-filter>
+      <meta-data android:name="android.support.wearable.complications.SUPPORTED_TYPES" android:value="RANGED_VALUE"/>
+      <meta-data android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS" android:value="3600"/>
+    </service>
+    <service android:name=".HeadingSession" android:exported="false" android:foregroundServiceType="specialUse">
+      <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User-enabled compass readings for the watch face only while awake and unlocked"/>
+    </service>
+    <service android:name=".HeadingProvider" android:label="Astro Compass heading" android:exported="true"
+        android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+      <intent-filter><action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST"/></intent-filter>
+      <meta-data android:name="android.support.wearable.complications.SUPPORTED_TYPES" android:value="RANGED_VALUE"/>
+      <meta-data android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS" android:value="0"/>
+    </service>
+  </application>
+</manifest>

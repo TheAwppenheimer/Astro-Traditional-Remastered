@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.astro.traditional.remastered">
+    <uses-feature android:name="android.hardware.type.watch" android:required="true"/>
+    <application android:label="Astro Traditional Remastered" android:icon="@drawable/astrolabe_watchface_preview" android:hasCode="false">
+        <property android:name="com.google.wear.watchface.format.version" android:value="4"/>
+        <meta-data android:name="com.google.android.wearable.standalone" android:value="true"/>
+    </application>
+</manifest>

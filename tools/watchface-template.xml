@@ -1,0 +1,149 @@
+<WatchFace width="480" height="480" clipShape="CIRCLE">
+  <Metadata key="PREVIEW_TIME" value="10:08:30"/>
+  <UserConfigurations>
+    <ListConfiguration id="sky" displayName="sky_label" defaultValue="night">
+      <ListOption id="location" displayName="sky_location" icon="sun"/>
+      <ListOption id="amman" displayName="sky_amman" icon="sky_icon_sunrise"/>
+      <ListOption id="night" displayName="sky_night" icon="sky_icon_night"/>
+      <ListOption id="sunrise" displayName="sky_sunrise" icon="sky_icon_sunrise"/>
+      <ListOption id="noon" displayName="sky_noon" icon="sky_icon_noon"/>
+      <ListOption id="sunset" displayName="sky_sunset" icon="sky_icon_sunset"/>
+    </ListConfiguration>
+  </UserConfigurations>
+  <Scene>
+    <PartImage x="0" y="0" width="480" height="480"><Image resource="astrolabe_ambient_bg"/></PartImage>
+    <Group name="sky_artwork" x="0" y="0" width="480" height="480">
+      <Variant mode="AMBIENT" target="alpha" value="0" duration="1" interpolation="EASE_IN_OUT"/>
+      <Condition>
+        <Expressions>
+          <Expression name="night">[CONFIGURATION.sky] == "night" || [CONFIGURATION.sky] == "location"</Expression><Expression name="sunrise">[CONFIGURATION.sky] == "sunrise"</Expression><Expression name="noon">[CONFIGURATION.sky] == "noon"</Expression><Expression name="sunset">[CONFIGURATION.sky] == "sunset"</Expression></Expressions>
+        <Compare expression="night"><PartImage x="0" y="0" width="480" height="480" ><Image resource="astrolabe_night_bg"/></PartImage></Compare>
+        <Compare expression="sunrise"><PartImage x="0" y="0" width="480" height="480" ><Image resource="astrolabe_sunrise_bg"/></PartImage></Compare>
+        <Compare expression="noon"><PartImage x="0" y="0" width="480" height="480" ><Image resource="astrolabe_noon_bg"/></PartImage></Compare>
+        <Compare expression="sunset"><PartImage x="0" y="0" width="480" height="480" ><Image resource="astrolabe_sunset_bg"/></PartImage></Compare>
+      </Condition>
+      <!-- Each sky remains in the scene so WFF can animate both alpha targets. -->
+      <Group name="automatic_sky" x="0" y="0" width="480" height="480">
+        <PartImage x="0" y="0" width="480" height="480">
+          <Transform target="alpha" value="[CONFIGURATION.sky] == &quot;amman&quot; &amp;&amp; !({{morning}} || {{afternoon}} || {{dusk}}) ? 255 : 0">
+            <Animation duration="1" interpolation="LINEAR"/>
+          </Transform>
+          <Image resource="astrolabe_night_bg"/>
+        </PartImage>
+        <PartImage x="0" y="0" width="480" height="480">
+          <Transform target="alpha" value="[CONFIGURATION.sky] == &quot;amman&quot; &amp;&amp; ({{morning}}) ? 255 : 0">
+            <Animation duration="1" interpolation="LINEAR"/>
+          </Transform>
+          <Image resource="astrolabe_sunrise_bg"/>
+        </PartImage>
+        <PartImage x="0" y="0" width="480" height="480">
+          <Transform target="alpha" value="[CONFIGURATION.sky] == &quot;amman&quot; &amp;&amp; ({{afternoon}}) ? 255 : 0">
+            <Animation duration="1" interpolation="LINEAR"/>
+          </Transform>
+          <Image resource="astrolabe_noon_bg"/>
+        </PartImage>
+        <PartImage x="0" y="0" width="480" height="480">
+          <Transform target="alpha" value="[CONFIGURATION.sky] == &quot;amman&quot; &amp;&amp; ({{dusk}}) ? 255 : 0">
+            <Animation duration="1" interpolation="LINEAR"/>
+          </Transform>
+          <Image resource="astrolabe_sunset_bg"/>
+        </PartImage>
+      </Group>
+      <PartImage x="0" y="0" width="480" height="480" ><Image resource="astrolabe_graph_bg"/></PartImage>
+    </Group>
+
+    <PartImage x="0" y="0" width="480" height="480" ><Image resource="shade_overlay"/></PartImage>
+    <ComplicationSlot slotId="2" name="location_solar" supportedTypes="RANGED_VALUE EMPTY" isCustomizable="TRUE"
+        displayName="solar_schedule_label" x="0" y="0" width="480" height="480">
+      <Variant mode="AMBIENT" target="alpha" value="0" duration="1" interpolation="EASE_IN_OUT"/>
+      <BoundingOval x="201" y="390" width="78" height="56"/>
+      <DefaultProviderPolicy primaryProvider="local.astro.compass/local.astro.compass.SolarProvider"
+          primaryProviderType="RANGED_VALUE" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+      <Complication type="RANGED_VALUE">
+        <Condition>
+          <Expressions><Expression name="location_enabled">[CONFIGURATION.sky] == &quot;location&quot;</Expression></Expressions>
+          <Compare expression="location_enabled">
+            <Group name="location_sky_layers" x="0" y="0" width="480" height="480">
+              <PartImage x="0" y="0" width="480" height="480"><Image resource="astrolabe_night_bg"/></PartImage>
+              <PartImage x="0" y="0" width="480" height="480"><Transform target="alpha" value="([COMPLICATION.RANGED_VALUE_VALUE] &gt; 0 &amp;&amp; [COMPLICATION.RANGED_VALUE_VALUE] &lt; 2073600 &amp;&amp; ([SECONDS_IN_DAY] / 60.0) &gt;= floor([COMPLICATION.RANGED_VALUE_VALUE] / 1440) &amp;&amp; ([SECONDS_IN_DAY] / 60.0) &lt; (720 &gt; floor([COMPLICATION.RANGED_VALUE_VALUE] / 1440) &amp;&amp; 720 &lt; ([COMPLICATION.RANGED_VALUE_VALUE] % 1440) ? 720 : (floor([COMPLICATION.RANGED_VALUE_VALUE] / 1440) + ([COMPLICATION.RANGED_VALUE_VALUE] % 1440)) / 2.0)) ? 255 : 0"><Animation duration="1" interpolation="LINEAR"/></Transform><Image resource="astrolabe_sunrise_bg"/></PartImage>
+              <PartImage x="0" y="0" width="480" height="480"><Transform target="alpha" value="([COMPLICATION.RANGED_VALUE_VALUE] == 2073600 || ([COMPLICATION.RANGED_VALUE_VALUE] &gt; 0 &amp;&amp; [COMPLICATION.RANGED_VALUE_VALUE] &lt; 2073600 &amp;&amp; ([SECONDS_IN_DAY] / 60.0) &gt;= (720 &gt; floor([COMPLICATION.RANGED_VALUE_VALUE] / 1440) &amp;&amp; 720 &lt; ([COMPLICATION.RANGED_VALUE_VALUE] % 1440) ? 720 : (floor([COMPLICATION.RANGED_VALUE_VALUE] / 1440) + ([COMPLICATION.RANGED_VALUE_VALUE] % 1440)) / 2.0) &amp;&amp; ([SECONDS_IN_DAY] / 60.0) &lt; ([COMPLICATION.RANGED_VALUE_VALUE] % 1440))) ? 255 : 0"><Animation duration="1" interpolation="LINEAR"/></Transform><Image resource="astrolabe_noon_bg"/></PartImage>
+              <PartImage x="0" y="0" width="480" height="480"><Transform target="alpha" value="([COMPLICATION.RANGED_VALUE_VALUE] &gt; 0 &amp;&amp; [COMPLICATION.RANGED_VALUE_VALUE] &lt; 2073600 &amp;&amp; ([SECONDS_IN_DAY] / 60.0) &gt;= ([COMPLICATION.RANGED_VALUE_VALUE] % 1440) &amp;&amp; ([SECONDS_IN_DAY] / 60.0) &lt; ([COMPLICATION.RANGED_VALUE_VALUE] % 1440) + 5) ? 255 : 0"><Animation duration="1" interpolation="LINEAR"/></Transform><Image resource="astrolabe_sunset_bg"/></PartImage>
+              <PartImage x="0" y="0" width="480" height="480"><Image resource="astrolabe_graph_bg"/></PartImage>
+              <PartImage x="0" y="0" width="480" height="480"><Image resource="shade_overlay"/></PartImage>
+              <Condition>
+                <Expressions><Expression name="track_local_sun">[COMPLICATION.RANGED_VALUE_VALUE] &gt; 0 &amp;&amp; [COMPLICATION.RANGED_VALUE_VALUE] &lt; 2073600 &amp;&amp; ([SECONDS_IN_DAY] / 60.0) &gt;= floor([COMPLICATION.RANGED_VALUE_VALUE] / 1440) &amp;&amp; ([SECONDS_IN_DAY] / 60.0) &lt; ([COMPLICATION.RANGED_VALUE_VALUE] % 1440) + 5</Expression></Expressions>
+                <Compare expression="track_local_sun">
+                  <PartImage x="205" y="0" width="69" height="69">
+                    <Transform target="y" value="([SECONDS_IN_DAY] / 60.0) &lt; (720 &gt; floor([COMPLICATION.RANGED_VALUE_VALUE] / 1440) &amp;&amp; 720 &lt; ([COMPLICATION.RANGED_VALUE_VALUE] % 1440) ? 720 : (floor([COMPLICATION.RANGED_VALUE_VALUE] / 1440) + ([COMPLICATION.RANGED_VALUE_VALUE] % 1440)) / 2.0) ? 445.333 - 240 * ((([SECONDS_IN_DAY] / 60.0) - floor([COMPLICATION.RANGED_VALUE_VALUE] / 1440)) / max(1, (720 &gt; floor([COMPLICATION.RANGED_VALUE_VALUE] / 1440) &amp;&amp; 720 &lt; ([COMPLICATION.RANGED_VALUE_VALUE] % 1440) ? 720 : (floor([COMPLICATION.RANGED_VALUE_VALUE] / 1440) + ([COMPLICATION.RANGED_VALUE_VALUE] % 1440)) / 2.0) - floor([COMPLICATION.RANGED_VALUE_VALUE] / 1440))) : 205.333 - 240 * ((([SECONDS_IN_DAY] / 60.0) - (720 &gt; floor([COMPLICATION.RANGED_VALUE_VALUE] / 1440) &amp;&amp; 720 &lt; ([COMPLICATION.RANGED_VALUE_VALUE] % 1440) ? 720 : (floor([COMPLICATION.RANGED_VALUE_VALUE] / 1440) + ([COMPLICATION.RANGED_VALUE_VALUE] % 1440)) / 2.0)) / max(1, ([COMPLICATION.RANGED_VALUE_VALUE] % 1440) - (720 &gt; floor([COMPLICATION.RANGED_VALUE_VALUE] / 1440) &amp;&amp; 720 &lt; ([COMPLICATION.RANGED_VALUE_VALUE] % 1440) ? 720 : (floor([COMPLICATION.RANGED_VALUE_VALUE] / 1440) + ([COMPLICATION.RANGED_VALUE_VALUE] % 1440)) / 2.0)))"/>
+                    <Image resource="sun"/>
+                  </PartImage>
+                </Compare>
+              </Condition>
+            </Group>
+          </Compare>
+        </Condition>
+      </Complication>
+    </ComplicationSlot>
+    <!-- The rotating moon artwork sits underneath the aperture. -->
+    <Group name="lunar_calendar" x="67" y="173" width="133" height="133">
+      <Variant mode="AMBIENT" target="alpha" value="0" duration="0.8" interpolation="EASE_IN_OUT"/>
+      <PartImage x="44" y="0" width="45" height="133" ><Transform target="angle" value="{{moonAngle}}"/><Image resource="moonphase_calendar_moon"/></PartImage>
+      <PartImage x="0" y="0" width="133" height="133" ><Image resource="moonphase_calendar_bg"/></PartImage>
+      <PartImage x="60" y="0" width="13" height="133" ><Transform target="angle" value="([DAY] == 1 ? 2.0 : ([DAY] == 2 ? 11.0 : ([DAY] == 3 ? 21.0 : ([DAY] == 4 ? 31.0 : ([DAY] == 5 ? 41.0 : ([DAY] == 6 ? 51.0 : ([DAY] == 7 ? 61.0 : ([DAY] == 8 ? 69.0 : ([DAY] == 9 ? 79.0 : ([DAY] == 10 ? 89.0 : ([DAY] == 11 ? 101.0 : ([DAY] == 12 ? 111.0 : ([DAY] == 13 ? 123.0 : ([DAY] == 14 ? 137.0 : ([DAY] == 15 ? 149.0 : ([DAY] == 16 ? 161.0 : ([DAY] == 17 ? 171.0 : ([DAY] == 18 ? 185.0 : ([DAY] == 19 ? 198.0 : ([DAY] == 20 ? 209.0 : ([DAY] == 21 ? 221.0 : ([DAY] == 22 ? 235.0 : ([DAY] == 23 ? 249.0 : ([DAY] == 24 ? 261.0 : ([DAY] == 25 ? 277.0 : ([DAY] == 26 ? 289.0 : ([DAY] == 27 ? 303.0 : ([DAY] == 28 ? 314.0 : ([DAY] == 29 ? 327.0 : ([DAY] == 30 ? 340.0 : 350.4))))))))))))))))))))))))))))))"/><Image resource="moonphase_calendar_needle"/></PartImage>
+    </Group>
+    <PartImage x="280" y="173" width="133" height="133" ><Variant mode="AMBIENT" target="alpha" value="0" duration="0.8" interpolation="EASE_IN_OUT"/><Image resource="astrolabe_comp_compass_no_data_bg"/></PartImage>
+    <Group name="solar_marker" x="0" y="0" width="480" height="480">
+      <Variant mode="AMBIENT" target="alpha" value="0" duration="0.8" interpolation="EASE_IN_OUT"/>
+      <Condition>
+        <Expressions><Expression name="show_sun">[CONFIGURATION.sky] == "amman" &amp;&amp; ({{daylight}})</Expression></Expressions>
+        <Compare expression="show_sun">
+          <PartImage x="205" y="0" width="69" height="69">
+            <Transform target="y" value="{{height}}"/>
+            <Image resource="sun"/>
+          </PartImage>
+        </Compare>
+      </Condition>
+    </Group>
+    <PartImage x="67" y="173" width="133" height="133">
+      <Variant mode="AMBIENT" target="alpha" value="0" duration="0"/>
+      <Image resource="touch_pulse_14"/>
+      <Launch target="local.astro.compass/local.astro.compass.CalendarPulse"/>
+    </PartImage>
+    <PartImage x="280" y="173" width="133" height="133">
+      <Variant mode="AMBIENT" target="alpha" value="0" duration="0"/>
+      <Image resource="touch_pulse_14"/>
+      <Launch target="local.astro.compass/local.astro.compass.CompassToggleActivity"/>
+    </PartImage>
+    <ComplicationSlot slotId="1" supportedTypes="RANGED_VALUE EMPTY" x="280" y="173" width="133" height="133" displayName="heading_label">
+      <Variant mode="AMBIENT" target="alpha" value="0" duration="0.8" interpolation="EASE_IN_OUT"/>
+      <BoundingOval x="0" y="0" width="133" height="133"/>
+      <DefaultProviderPolicy primaryProvider="local.astro.compass/local.astro.compass.HeadingProvider" primaryProviderType="RANGED_VALUE" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+      <Complication type="RANGED_VALUE">
+        <PartImage x="0" y="0" width="133" height="133"><Image resource="astrolabe_comp_compass_circle"/></PartImage>
+        <PartImage x="0" y="0" width="133" height="133"><Transform target="angle" value="360 - ([COMPLICATION.RANGED_VALUE_MAX] &gt;= 1000 &amp;&amp; [COMPLICATION.RANGED_VALUE_MAX] &lt; 11000
+            ? (-1000 - [COMPLICATION.RANGED_VALUE_MIN]) + ([COMPLICATION.RANGED_VALUE_VALUE] + 1000 + [COMPLICATION.RANGED_VALUE_MIN])
+                * clamp(((([SECOND_MILLISECOND] % 10.0) * 1000 + 11000 - [COMPLICATION.RANGED_VALUE_MAX]) % 10000) / 65.0, 0, 1)
+            : [COMPLICATION.RANGED_VALUE_VALUE])"/><Image resource="astrolabe_compass_north"/></PartImage>
+        <PartImage x="60" y="0" width="13" height="133" pivotX="0.5" pivotY="0.5">
+
+          <Image resource="astrolabe_comp_compass_needle"/>
+        </PartImage>
+      </Complication>
+    </ComplicationSlot>
+    <AnalogClock x="0" y="0" width="480" height="480">
+      <Variant mode="AMBIENT" target="alpha" value="0" duration="1" interpolation="EASE_IN_OUT"/>
+      <HourHand resource="astrolabe_hands_hr_shadow" x="212" y="5" width="56" height="480" pivotX="0.5" pivotY="0.5"><Variant mode="AMBIENT" target="alpha" value="0" duration="0"/></HourHand>
+<HourHand resource="astrolabe_hands_hr" x="212" y="0" width="56" height="480" pivotX="0.5" pivotY="0.5"></HourHand>
+<MinuteHand resource="astrolabe_hands_min_shadow" x="212" y="5" width="56" height="480" pivotX="0.5" pivotY="0.5"><Variant mode="AMBIENT" target="alpha" value="0" duration="0"/></MinuteHand>
+<MinuteHand resource="astrolabe_hands_min" x="212" y="0" width="56" height="480" pivotX="0.5" pivotY="0.5"></MinuteHand>
+<SecondHand resource="astrolabe_hands_sec_shadow" x="212" y="5" width="56" height="480" pivotX="0.5" pivotY="0.5"><Variant mode="AMBIENT" target="alpha" value="0" duration="0.75" interpolation="EASE_OUT"/><Sweep frequency="SYNC_TO_DEVICE"/></SecondHand>
+<SecondHand resource="astrolabe_hands_sec" x="212" y="0" width="56" height="480" pivotX="0.5" pivotY="0.5"><Variant mode="AMBIENT" target="alpha" value="0" duration="0.75" interpolation="EASE_OUT"/><Sweep frequency="SYNC_TO_DEVICE"/></SecondHand>
+    </AnalogClock>
+    <!-- Samsung adds 12 device pixels to the two hands in the low-power layout. -->
+    <AnalogClock x="0" y="0" width="480" height="480" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255" duration="1" interpolation="EASE_IN_OUT"/>
+      <HourHand resource="astrolabe_hands_hr_ambient" x="205" y="-6" width="69" height="493" pivotX="0.5072464" pivotY="0.4989858"/>
+      <MinuteHand resource="astrolabe_hands_min_ambient" x="205" y="-6" width="69" height="493" pivotX="0.5072464" pivotY="0.4989858"/>
+    </AnalogClock>
+  </Scene>
+</WatchFace>
