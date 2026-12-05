@@ -8,7 +8,17 @@ import java.time.*;
 import java.util.ArrayList;
 
 public final class SolarProvider extends ComplicationDataSourceService {
-    @Override public ComplicationData getPreviewData(ComplicationType type) { return null; }
+    @Override public ComplicationData getPreviewData(ComplicationType type) {
+        if (type != ComplicationType.RANGED_VALUE) return null;
+        SolarLocation.Fix fix = SolarLocation.latest(this);
+        if (fix == null) return null;
+        ZoneId zone = ZoneId.systemDefault();
+        LocalDate today = LocalDate.now(zone);
+        int packed = SolarTimes.encode(today, zone, fix.latitude(), fix.longitude());
+        var label = new PlainComplicationText.Builder("Solar schedule").build();
+        return new RangedValueComplicationData.Builder(
+                packed, 0f, SolarTimes.UNAVAILABLE, label).setText(label).build();
+    }
 
     @Override public void onComplicationRequest(ComplicationRequest request, ComplicationRequestListener listener) {
         try {

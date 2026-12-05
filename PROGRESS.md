@@ -5,10 +5,10 @@
 | Original asset verification | All 22 supplied ZIP images matched their original APK entries byte for byte. |
 | Analog clock | WFF hour, minute, and sweeping second hands with Samsung's original hand bitmaps, shadow layers, pivots, and scaled geometry. |
 | Hand animations | Continuous WFF sweep. Samsung's proprietary picker and startup animations remain unported. |
-| Sky artwork | Original assets, graph, and edge shade. Night is the default, with manual selection of all four skies. Samsung's automatic switching and crossfade remain unported. |
+| Sky artwork | Original assets, graph, and edge shade. Night is the default. Four manual skies and one saved-location automatic option are offered. |
 | Moon and date | Original rotating moon, aperture, and date needle, using Wear OS lunar position and Samsung's original 31-angle date mapping. Samsung's calendar tap action remains unported. |
 | Compass | Original no-data graphic. Live heading and compass tap action remain unported. |
-| Solar tracking | Unported. The face has no decorative sun standing in for calculated solar position. |
+| Solar tracking | The saved-location mode calculates local sunrise, sunset, and the sun marker through the companion schedule provider. |
 | Always-on display | Original ambient artwork and hour/minute hand layers. The seconds and subdials are hidden. Samsung's separate low-power hand enlargement and offload behavior remain unported. |
 | Customization and complications | WFF sky picker. The moon and compass positions are built-in elements. Samsung-specific complication providers, flows, and editing behavior remain unported. |
 
@@ -61,8 +61,8 @@ The table counts 13 work areas. Seven are delivered, five have a remaining limit
 | Local build and delivery | Maintainable source, independent package/signature, and ADB installation | **Delivered.** Private source ZIP, signed face and companion APKs, validation, and comparison captures. |
 | Calendar interaction | Open Calendar from the lunar dial | **Delivered.** ADB verified the shortcut. |
 | Live compass | Moving dial with easy access | **Partial.** V0.6 adds on-face on/off, automatic pause while asleep or locked, and resume when awake and unlocked. The signed companion is still required. Locked dial motion remains unsupported. |
-| Automatic solar scene and marker | Location-aware sunrise, sunset, and moving sun | **Partial.** Automatic Amman mode is implemented. Travel-aware location and a full outdoor transition test remain. |
-| Original sky crossfade | One-second linear transition | **Partial.** Implemented for Automatic (Amman). A full live transition remains unobserved. |
+| Automatic solar scene and marker | Location-aware sunrise, sunset, and moving sun | **Partial.** Uses saved location through the companion schedule provider. Existing installs may need that provider selected once; a full outdoor transition test remains. |
+| Original sky crossfade | One-second linear transition | **Partial.** Implemented for automatic sky changes. A full live transition remains unobserved. |
 | Original tap feedback | Pulse visible alongside application launch | **Partial.** The Calendar pulse starts before app launch. The launcher can cover it early. The compass tap now toggles readings. |
 | Ambient hardware offload | Original dedicated low-power rendering | **Partial.** The analog AOD appearance renders. Samsung has rejected hardware offload for some scene states. |
 | Picker-to-live hand animation | Hands sweep from the preview pose to live time | **Open.** The original 10:08:30 pose is present. The Samsung picker callback needed for its choreography has no public WFF equivalent. |
@@ -137,3 +137,7 @@ The new ADB recording showed 71 distinguishable compass positions over the four 
 ## Face 0.7.8 and companion 0.4.15
 
 Filter small sensor fluctuations on an unwrapped heading and make adjacent compass animation segments share an endpoint. Use one fractional-second clock source for phase and a shorter 65 ms transition. The faster heading publishing and in-memory readings remain. The Watch8 Classic ADB capture showed the dial following the wrist in both directions and crossing north. The user reported no vibration in the verification turn.
+
+## Face 0.7.11 and companion 0.4.16
+
+Removed the fixed Amman sky option at the user's request. The remaining Automatic option uses the saved location. Its full-screen solar schedule has full-display bounds, is not an editor-editable user slot, supports `RANGED_VALUE EMPTY` for the system fallback, and defaults to Astro's provider. The provider supplies location-based editor preview data when a fix exists. The prior bottom-only bounds clipped the automatic sky to a small oval. Build 0.7.10 omitted the required `EMPTY` fallback and crashed; 0.7.11 restores it. On the Watch8 Classic, ADB confirmed the WFF renderer stays active, captured the expected morning sunrise sky and sun marker at 11:28 Asia/Amman, then captured analog AOD after the display dozed eight seconds later.

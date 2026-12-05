@@ -1,0 +1,8 @@
+# SHA-256 checksums
+
+```text
+336cb683b96b85d9acebd32bb9bc9a81a570edffb3d9bf8d58de954f50e28022  AstroTraditionalRemastered.apk
+fcde971fe182c82003c63c916cf86d86b2e3bdf488531600dc057442a9a394b8  AstroCompass.apk
+71d6b26bbb5a2a21e14ea501d54f9834c4b3346e2bfe1dba15125a949efcd55f  astro-signing-test.apk
+bff1cb915003bdd36f932efca94705980056dbe2995be79de3f8721436383114  AstroSweepTest.apk
+```

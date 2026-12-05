@@ -145,3 +145,7 @@ The companion accepts standard Wear OS rotary events from physical and system to
 ## Location refresh event limits
 
 Android's MODE_CHANGED broadcast is registered-receiver only. The one-shot setting can react while the Astro process is alive and permission permits background location. No persistent listener service was added. The cached fix remains available for solar calculations between updates.
+
+## Face 0.7.11 location option
+
+The fixed Amman choice was removed. The sole Automatic choice uses the saved location via Astro Compass's ranged-value solar provider. The internal slot covers the full display, is not user-editable, supports `RANGED_VALUE EMPTY` to match its system fallback, defaults to the companion's provider, and supplies editor preview data when a location fix has been saved. The previous slot bounds clipped the solar scene to a small oval. Build 0.7.10 omitted the required `EMPTY` fallback and caused runtime restarts. On the Watch8 Classic, 0.7.11 loaded under the WFF runtime without that error; ADB captured the morning sunrise scene and sun marker at 11:28 Asia/Amman, with the provider logging schedule value 637532 (07:22 sunrise, 17:32 sunset). Eight seconds later, the watch entered doze and showed the analog AOD from the WFF face, with the runtime still active. Captures: [live Automatic sky](Astro-v0.7.11-ADB.png) and [analog AOD](Astro-v0.7.11-post-timeout.png).

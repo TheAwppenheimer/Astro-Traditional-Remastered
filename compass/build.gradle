@@ -6,8 +6,8 @@ android {
         applicationId 'local.astro.compass'
         minSdk 36
         targetSdk 36
-        versionCode 28
-        versionName '0.4.15'
+        versionCode 29
+        versionName '0.4.16'
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17

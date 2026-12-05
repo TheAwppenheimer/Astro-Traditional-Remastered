@@ -3,7 +3,6 @@
   <UserConfigurations>
     <ListConfiguration id="sky" displayName="sky_label" defaultValue="night">
       <ListOption id="location" displayName="sky_location" icon="sun"/>
-      <ListOption id="amman" displayName="sky_amman" icon="sky_icon_sunrise"/>
       <ListOption id="night" displayName="sky_night" icon="sky_icon_night"/>
       <ListOption id="sunrise" displayName="sky_sunrise" icon="sky_icon_sunrise"/>
       <ListOption id="noon" displayName="sky_noon" icon="sky_icon_noon"/>
@@ -23,40 +22,14 @@
         <Compare expression="sunset"><PartImage x="0" y="0" width="480" height="480" ><Image resource="astrolabe_sunset_bg"/></PartImage></Compare>
       </Condition>
       <!-- Each sky remains in the scene so WFF can animate both alpha targets. -->
-      <Group name="automatic_sky" x="0" y="0" width="480" height="480">
-        <PartImage x="0" y="0" width="480" height="480">
-          <Transform target="alpha" value="[CONFIGURATION.sky] == &quot;amman&quot; &amp;&amp; !({{morning}} || {{afternoon}} || {{dusk}}) ? 255 : 0">
-            <Animation duration="1" interpolation="LINEAR"/>
-          </Transform>
-          <Image resource="astrolabe_night_bg"/>
-        </PartImage>
-        <PartImage x="0" y="0" width="480" height="480">
-          <Transform target="alpha" value="[CONFIGURATION.sky] == &quot;amman&quot; &amp;&amp; ({{morning}}) ? 255 : 0">
-            <Animation duration="1" interpolation="LINEAR"/>
-          </Transform>
-          <Image resource="astrolabe_sunrise_bg"/>
-        </PartImage>
-        <PartImage x="0" y="0" width="480" height="480">
-          <Transform target="alpha" value="[CONFIGURATION.sky] == &quot;amman&quot; &amp;&amp; ({{afternoon}}) ? 255 : 0">
-            <Animation duration="1" interpolation="LINEAR"/>
-          </Transform>
-          <Image resource="astrolabe_noon_bg"/>
-        </PartImage>
-        <PartImage x="0" y="0" width="480" height="480">
-          <Transform target="alpha" value="[CONFIGURATION.sky] == &quot;amman&quot; &amp;&amp; ({{dusk}}) ? 255 : 0">
-            <Animation duration="1" interpolation="LINEAR"/>
-          </Transform>
-          <Image resource="astrolabe_sunset_bg"/>
-        </PartImage>
-      </Group>
       <PartImage x="0" y="0" width="480" height="480" ><Image resource="astrolabe_graph_bg"/></PartImage>
     </Group>
 
     <PartImage x="0" y="0" width="480" height="480" ><Image resource="shade_overlay"/></PartImage>
-    <ComplicationSlot slotId="2" name="location_solar" supportedTypes="RANGED_VALUE EMPTY" isCustomizable="TRUE"
+    <ComplicationSlot slotId="2" name="location_solar" supportedTypes="RANGED_VALUE EMPTY" isCustomizable="FALSE"
         displayName="solar_schedule_label" x="0" y="0" width="480" height="480">
       <Variant mode="AMBIENT" target="alpha" value="0" duration="1" interpolation="EASE_IN_OUT"/>
-      <BoundingOval x="201" y="390" width="78" height="56"/>
+      <BoundingOval x="0" y="0" width="480" height="480"/>
       <DefaultProviderPolicy primaryProvider="local.astro.compass/local.astro.compass.SolarProvider"
           primaryProviderType="RANGED_VALUE" defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
       <Complication type="RANGED_VALUE">
@@ -92,18 +65,6 @@
       <PartImage x="60" y="0" width="13" height="133" ><Transform target="angle" value="([DAY] == 1 ? 2.0 : ([DAY] == 2 ? 11.0 : ([DAY] == 3 ? 21.0 : ([DAY] == 4 ? 31.0 : ([DAY] == 5 ? 41.0 : ([DAY] == 6 ? 51.0 : ([DAY] == 7 ? 61.0 : ([DAY] == 8 ? 69.0 : ([DAY] == 9 ? 79.0 : ([DAY] == 10 ? 89.0 : ([DAY] == 11 ? 101.0 : ([DAY] == 12 ? 111.0 : ([DAY] == 13 ? 123.0 : ([DAY] == 14 ? 137.0 : ([DAY] == 15 ? 149.0 : ([DAY] == 16 ? 161.0 : ([DAY] == 17 ? 171.0 : ([DAY] == 18 ? 185.0 : ([DAY] == 19 ? 198.0 : ([DAY] == 20 ? 209.0 : ([DAY] == 21 ? 221.0 : ([DAY] == 22 ? 235.0 : ([DAY] == 23 ? 249.0 : ([DAY] == 24 ? 261.0 : ([DAY] == 25 ? 277.0 : ([DAY] == 26 ? 289.0 : ([DAY] == 27 ? 303.0 : ([DAY] == 28 ? 314.0 : ([DAY] == 29 ? 327.0 : ([DAY] == 30 ? 340.0 : 350.4))))))))))))))))))))))))))))))"/><Image resource="moonphase_calendar_needle"/></PartImage>
     </Group>
     <PartImage x="280" y="173" width="133" height="133" ><Variant mode="AMBIENT" target="alpha" value="0" duration="0.8" interpolation="EASE_IN_OUT"/><Image resource="astrolabe_comp_compass_no_data_bg"/></PartImage>
-    <Group name="solar_marker" x="0" y="0" width="480" height="480">
-      <Variant mode="AMBIENT" target="alpha" value="0" duration="0.8" interpolation="EASE_IN_OUT"/>
-      <Condition>
-        <Expressions><Expression name="show_sun">[CONFIGURATION.sky] == "amman" &amp;&amp; ({{daylight}})</Expression></Expressions>
-        <Compare expression="show_sun">
-          <PartImage x="205" y="0" width="69" height="69">
-            <Transform target="y" value="{{height}}"/>
-            <Image resource="sun"/>
-          </PartImage>
-        </Compare>
-      </Condition>
-    </Group>
     <PartImage x="67" y="173" width="133" height="133">
       <Variant mode="AMBIENT" target="alpha" value="0" duration="0"/>
       <Image resource="touch_pulse_14"/>
