@@ -24,12 +24,12 @@
 
 - The user confirmed that AOD works on-wrist. The second hand is intentionally hidden in AOD, matching the original Samsung code.
 - Active art was resampled for its rendered size on the 438 × 438 panel. The main artwork remains the original Samsung artwork.
-- Automatic (Amman) selects sunrise artwork until local noon, noon artwork until sunset, sunset artwork for five minutes, then night. The original sun glyph follows Samsung's recovered vertical position rule.
+- Automatic selects sunrise artwork until local noon, noon artwork until sunset, sunset artwork for five minutes, then night. The original sun glyph follows Samsung's recovered vertical position rule.
 - Remaining work includes live on-face compass heading, automatic location changes, Samsung's crossfades and proprietary interaction animations, and hardware verification of daylight transitions.
 
 ## Version 0.4
 
-Implemented the one-second linear sky crossfade in Automatic (Amman), using WFF alpha animations and the original sky assets. Verified the signed update's installation, night rendering, and right-dial launch over ADB. The live compass dial, Samsung's picker/wake hand motion, and the pre-launch tap pulse remain open.
+Implemented the one-second linear sky crossfade in Automatic, using WFF alpha animations and the original sky assets. Verified the signed update's installation, night rendering, and right-dial launch over ADB. The live compass dial, Samsung's picker/wake hand motion, and the pre-launch tap pulse remain open.
 
 ## Version 0.5.1
 
@@ -140,4 +140,4 @@ Filter small sensor fluctuations on an unwrapped heading and make adjacent compa
 
 ## Face 0.7.11 and companion 0.4.16
 
-Removed the fixed Amman sky option at the user's request. The remaining Automatic option uses the saved location. Its full-screen solar schedule has full-display bounds, is not an editor-editable user slot, supports `RANGED_VALUE EMPTY` for the system fallback, and defaults to Astro's provider. The provider supplies location-based editor preview data when a fix exists. The prior bottom-only bounds clipped the automatic sky to a small oval. Build 0.7.10 omitted the required `EMPTY` fallback and crashed; 0.7.11 restores it. On the Watch8 Classic, ADB confirmed the WFF renderer stays active, captured the expected morning sunrise sky and sun marker at 11:28 Asia/Amman, then captured analog AOD after the display dozed eight seconds later.
+Removed the fixed location sky option at the user's request. The remaining Automatic option uses the saved location. Its full-screen solar schedule has full-display bounds, is not an editor-editable user slot, supports `RANGED_VALUE EMPTY` for the system fallback, and defaults to Astro's provider. The provider supplies location-based editor preview data when a fix exists. The prior bottom-only bounds clipped the automatic sky to a small oval. Build 0.7.10 omitted the required `EMPTY` fallback and crashed; 0.7.11 restores it. On the Watch8 Classic, ADB confirmed the WFF renderer stays active, captured the expected morning sunrise sky and sun marker at a the last fix location sunrise time, then captured analog AOD after the display dozed eight seconds later.
